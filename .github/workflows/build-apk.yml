@@ -47,3 +47,19 @@ jobs:
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to apk-artifacts branch
+        run: |
+          mkdir -p /tmp/apk-branch
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/apk-branch/app-debug.apk
+          cd /tmp/apk-branch
+          git init -q
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git checkout -q -b apk-artifacts
+          git add app-debug.apk
+          git commit -q -m "Built APK from ${GITHUB_SHA}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f origin apk-artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
