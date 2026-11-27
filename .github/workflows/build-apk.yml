@@ -17,22 +17,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Diagnose Android SDK layout
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          echo "--- searching filesystem for sdkmanager ---"
-          find / -xdev -iname "sdkmanager" 2>/dev/null
-          echo "--- listing likely sdk roots ---"
-          ls -la /usr/local/lib/android/sdk 2>&1 || true
-          ls -la /usr/local/lib/android/sdk/cmdline-tools 2>&1 || true
-
       - name: Install Android SDK platform and build-tools
         run: |
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          SDKMANAGER_PATH=$(find / -xdev -iname sdkmanager -type f 2>/dev/null | head -n1)
+          SDKMANAGER_PATH="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER_PATH" ]; then
+            SDKMANAGER_PATH=$( (find "$SDK_ROOT" -iname sdkmanager -type f 2>/dev/null || true) | head -n1)
+          fi
           if [ -z "$SDKMANAGER_PATH" ]; then
-            echo "sdkmanager not found anywhere on this runner" >&2
+            echo "sdkmanager not found under $SDK_ROOT" >&2
             exit 1
           fi
           CMDLINE_BIN=$(dirname "$SDKMANAGER_PATH")
