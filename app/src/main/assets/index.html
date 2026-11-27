@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12213a">
+  <title>مدیریت حسابداری شخصی</title>
+  <style>
+    :root {
+      --bg:#f3f6fb; --surface:#fff; --navy:#14243d; --navy2:#203756;
+      --primary:#2868ed; --primary-soft:#e9f0ff; --text:#18263b; --muted:#748197;
+      --green:#14966e; --green-soft:#e8f7f1; --red:#d84e61; --red-soft:#fff0f1;
+      --amber:#c9871f; --amber-soft:#fff6e8; --line:#e5eaf2; --shadow:0 7px 24px rgba(25,48,80,.07);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom));direction:rtl}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app-header{background:linear-gradient(135deg,#12213a,#1e385c);color:#fff;padding:calc(15px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px rgba(18,33,58,.16)}
+    .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.13);font-size:23px;color:#bcd1ff;border:1px solid rgba(255,255,255,.13)}
+    .brand-title{font-size:16px;font-weight:800;line-height:1.7}
+    .brand-sub{font-size:10px;color:#b9c7da}
+    .date-pill{font-size:11px;color:#dce7f8;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:12px;white-space:nowrap}
+    .page-heading{padding:20px 19px 13px}
+    .page-heading h1{font-size:20px;margin:0 0 6px;font-weight:800}
+    .page-heading p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
+    main{padding:0 14px;max-width:760px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .metric{padding:15px 14px;min-height:118px;position:relative;overflow:hidden}
+    .metric:before{content:"";position:absolute;inset:auto auto -31px -22px;width:95px;height:95px;border-radius:50%;background:var(--tint,#e9f0ff);opacity:.6}
+    .metric-label{font-size:11px;color:var(--muted);position:relative}
+    .metric-value{font-size:17px;line-height:1.6;font-weight:800;margin-top:10px;position:relative;word-break:break-word}
+    .metric-caption{font-size:9px;color:var(--muted);margin-top:3px;position:relative}
+    .section-card{padding:16px;margin-top:13px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+    .section-title h2{font-size:13px;margin:0;font-weight:800}
+    .section-title small{font-size:10px;color:var(--muted)}
+    .flow-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}
+    .flow-row:last-child{border-bottom:0;padding-bottom:0}
+    .flow-label{color:var(--muted)}.flow-value{font-weight:700;white-space:nowrap}
+    .bar-row{display:grid;grid-template-columns:82px 1fr 85px;gap:8px;align-items:center;margin:13px 0;font-size:10px}
+    .bar-track{height:9px;border-radius:99px;background:#edf1f7;overflow:hidden}
+    .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6a9aff,#2868ed)}
+    .bar-amount{text-align:left;color:var(--muted);font-size:9px;white-space:nowrap}
+    .toolbar{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+    .search{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:12px;outline:none;color:var(--text)}
+    .search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#8aafff;box-shadow:0 0 0 3px rgba(40,104,237,.09)}
+    .btn{border:0;border-radius:13px;padding:11px 14px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 5px 14px rgba(40,104,237,.2)}
+    .btn-soft{background:var(--primary-soft);color:var(--primary)}
+    .btn-danger{background:var(--red-soft);color:var(--red)}
+    .btn-outline{background:#fff;color:var(--text);border:1px solid var(--line)}
+    .btn-block{width:100%}
+    .record-list{display:flex;flex-direction:column;gap:10px}
+    .record{padding:14px}
+    .record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .record-title{font-size:13px;font-weight:800;line-height:1.7;overflow-wrap:anywhere}
+    .record-date{font-size:10px;color:var(--muted);white-space:nowrap}
+    .record-sub{font-size:10px;color:var(--muted);line-height:1.9;margin-top:4px;overflow-wrap:anywhere}
+    .record-amount{font-size:14px;font-weight:800;margin-top:9px}
+    .record-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .tag{font-size:9px;padding:5px 8px;background:#f0f3f8;color:#59677d;border-radius:8px}
+    .tag.green{background:var(--green-soft);color:var(--green)}.tag.red{background:var(--red-soft);color:var(--red)}.tag.amber{background:var(--amber-soft);color:var(--amber)}
+    .record-actions{display:flex;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+    .record-actions .btn{flex:1;padding:9px}
+    .empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:2;background:#fff;border:1px dashed #d9e1ed;border-radius:16px}
+    .empty-icon{font-size:28px;margin-bottom:6px}
+    .loan-progress{height:7px;background:#eef2f8;border-radius:99px;overflow:hidden;margin-top:9px}.loan-progress span{height:100%;display:block;background:var(--green);border-radius:99px}
+    .report-row{padding:13px 14px;margin-bottom:9px}
+    .report-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
+    .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .report-cell{background:#f6f8fb;border-radius:10px;padding:9px}
+    .report-cell small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}
+    .report-cell strong{font-size:11px;display:block;overflow-wrap:anywhere}
+    .settings-card{padding:16px;margin-bottom:12px}
+    .settings-card h2{font-size:13px;margin:0 0 8px}
+    .settings-card p{font-size:10px;color:var(--muted);line-height:2;margin:0 0 13px}
+    .field{margin:12px 0}
+    .field label{font-size:11px;font-weight:700;display:block;margin-bottom:7px}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fbfcfe;border-radius:12px;padding:12px 11px;outline:none;color:var(--text);font-size:12px;min-height:43px;direction:rtl}
+    .field textarea{min-height:82px;resize:vertical}
+    .field-hint{font-size:9px;color:var(--muted);margin-top:5px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,23,42,.56);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+    .modal{width:100%;max-width:560px;max-height:91dvh;overflow:auto;background:#fff;border-radius:23px 23px 18px 18px;padding:18px 17px 15px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+    .modal-handle{width:42px;height:4px;background:#dce2eb;border-radius:99px;margin:0 auto 13px}
+    .modal-title{font-size:15px;font-weight:800;margin:0 0 4px}.modal-sub{font-size:10px;color:var(--muted);margin-bottom:13px;line-height:1.8}
+    .modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions .btn{flex:1}
+    .bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+    .nav-btn{border:0;background:transparent;color:#8793a6;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:9px;font-weight:700}
+    .nav-icon{width:30px;height:27px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+    .nav-btn.active{color:var(--primary)}.nav-btn.active .nav-icon{background:var(--primary-soft)}
+    .more-backdrop{position:fixed;inset:0;z-index:15;background:rgba(10,23,42,.35);display:flex;align-items:flex-end;padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
+    .more-menu{background:#fff;width:100%;border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+    .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+    .more-item{border:1px solid var(--line);border-radius:13px;background:#fbfcfe;padding:13px 5px;text-align:center;color:var(--text);font-size:10px;font-weight:700;line-height:1.8}
+    .more-item span{display:block;font-size:20px;margin-bottom:5px;color:var(--primary)}
+    .toast{position:fixed;z-index:40;bottom:calc(93px + env(safe-area-inset-bottom));left:18px;right:18px;margin:auto;max-width:430px;padding:12px 15px;border-radius:13px;background:#1b2c45;color:white;font-size:11px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}.toast.error{background:#a92d40}
+    .muted{color:var(--muted)}.text-green{color:var(--green)}.text-red{color:var(--red)}.text-blue{color:var(--primary)}
+    .footer-note{text-align:center;font-size:9px;color:#9aa5b5;padding:18px 0 4px}
+    @media(min-width:650px){main{padding:0 22px}.metric{padding:19px}.metric-value{font-size:20px}.page-heading{padding-right:24px;padding-left:24px}}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-mark">◈</div>
+        <div><div class="brand-title">مدیریت حسابداری شخصی</div><div class="brand-sub">کنترل هوشمند دخل‌وخرج</div></div>
+      </div>
+      <div class="date-pill" id="headerDate">—</div>
+    </div>
+  </header>
+  <div class="page-heading"><h1 id="pageTitle">داشبورد مالی</h1><p id="pageSubtitle">نمای کلی درآمد، هزینه‌ها و وضعیت نقدینگی شما</p></div>
+  <main id="mainContent"></main>
+  <nav class="bottom-nav" aria-label="ناوبری اصلی">
+    <button class="nav-btn active" data-nav="dashboard"><span class="nav-icon">▦</span><span>داشبورد</span></button>
+    <button class="nav-btn" data-nav="incomes"><span class="nav-icon">↙</span><span>درآمد</span></button>
+    <button class="nav-btn" data-nav="expenses"><span class="nav-icon">↗</span><span>هزینه</span></button>
+    <button class="nav-btn" data-nav="loans"><span class="nav-icon">▤</span><span>وام‌ها</span></button>
+    <button class="nav-btn" data-nav="more"><span class="nav-icon">•••</span><span>بیشتر</span></button>
+  </nav>
+  <div id="modalHost"></div>
+  <div id="moreHost"></div>
+  <div id="toast" class="toast"></div>
+  <script src="finance-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

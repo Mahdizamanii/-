@@ -1,0 +1,5 @@
+Android source project: prepared.
+JavaScript/calendar/accounting tests: passed.
+Mobile UI smoke and full-flow tests: passed.
+Native APK compilation: not performed in this environment because Android SDK/Gradle are not installed and external package downloads are unavailable.
+Build target: app/build/outputs/apk/debug/app-debug.apk (after Android Studio / Gradle build).
