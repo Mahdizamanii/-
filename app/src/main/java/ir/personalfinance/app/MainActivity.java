@@ -148,7 +148,7 @@ public class MainActivity extends ComponentActivity {
                 int count;
                 while ((count = input.read(data)) != -1) buffer.write(data, 0, count);
                 String rawJson = buffer.toString(StandardCharsets.UTF_8.name());
-                final String json = (!rawJson.isEmpty() && rawJson.charAt(0) == \uFEFF)
+                final String json = (!rawJson.isEmpty() && rawJson.charAt(0) == '\uFEFF')
                         ? rawJson.substring(1) : rawJson;
                 new JSONObject(json); // Validate JSON before passing it to the WebView.
                 runOnUiThread(() -> {
